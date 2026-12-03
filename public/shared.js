@@ -106,8 +106,18 @@ export async function outputConvertCharData(checkString, matchCols, convertToCol
         const result = db.exec(`SELECT ${convertToCols.join(", ")} FROM toyo_chars WHERE ${whereClause}`, params);
 
         const row = result[0]?.values[0];
-        const converted = row?.find(value => value != null);
-        output += converted ?? char;
+        if (row) {
+            const subIndex = convertToCol.indexOf("sub");
+            const tradIndex = convertToCol.indexOf("trad");
+
+            if (row[subIndex] === "-") {
+                output += row[tradIndex];
+            } else {
+                output += row.find(value => value != null) ?? char;
+            }
+        } else {
+            output += char;
+        }
     }
 	return output;
 }
