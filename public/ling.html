@@ -18,9 +18,9 @@
 	<p id="ulaout">Enter a value above and click the button to convert it</p>
 
 	<h1>Chinese Character Converters</h1>
-	<p>At the moment, all Chinese Character converters only support Traditional Chinese input. For Simplified Chinese and Shinjitai, I recommend using a converter such as <a href="https://www.jcinfo.net/ja/tools/kanji">this one</a> to obtain a proper input sequence for use in these tools.</p>
 	<h2>Orthodox Forms Converter</h2>
-	<p>In the interest of general usage and easy recognition, compatibility forms replacing orthodox characters with their traditional variants are always used. See <a href="https://github.com/EricL22/EricL22.github.io/blob/main/assets/data/xn-trad.js">the source file</a> for a list of substitutes of unsupported Unicode characters. See <a href="https://en.glyphwiki.org/wiki/Group:cang-jie_xn-kanji-PUA">here</a> for a full list of the forms not yet encoded in Unicode.</p>
+	<p>Accepts Traditional, Simplified, or Shinjitai input and replaces with another character form. Only matches single characters; if you want additional context, I recommend using a converter such as <a href="https://www.jcinfo.net/ja/tools/kanji">this one</a> to obtain a proper input sequence for unambiguous conversion.</p>
+	<p>In the interest of general usage and easy recognition, compatibility forms replacing orthodox characters with their traditional variants are always used. See the <a href="toyo.html">common-use character list</a> for a list unsupported Unicode characters and their substitutes.</p>
 	<form>
 		<textarea id="fname" name="fname" rows="3" cols="75"></textarea><br><br>
 		<input type="button" value="Convert" onclick="msg()">
@@ -68,8 +68,9 @@
 			const paragraph = document.getElementById("demo");
 			const paragraph2 = document.getElementById("demo2");
 			var checkString = document.getElementById("fname").value;
+			paragraph.innerText = "Loading...";
+			paragraph2.innerText = await outputConvertCharData(checkString, ["trad", "var"], ["sub", "char", "trad"]);
 			paragraph.innerText = "";
-			paragraph2.innerText = await outputConvertCharData(checkString, ["trad", "var"], ["sub", "char"]);
 		}
 
 		window.define = function define() {
