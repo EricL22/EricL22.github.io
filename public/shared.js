@@ -104,6 +104,7 @@ export async function outputConvertCharData(checkString, matchCols, convertToCol
         const escapeLike = char.replace(/[\\%_]/g, "\\$&");
         const params = matchCols.map(() => `%${escapeLike}%`);
         const result = db.exec(`SELECT ${convertToCol} FROM toyo_chars WHERE ${whereClause}`, params);
+        console.log(result);
         output += result[0]?.values[0]?.[0] ?? char;
     }
 	return output;
