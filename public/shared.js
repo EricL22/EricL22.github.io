@@ -107,8 +107,8 @@ export async function outputConvertCharData(checkString, matchCols, convertToCol
 
         const row = result[0]?.values[0];
         if (row) {
-            const subIndex = convertToCol.indexOf("sub");
-            const tradIndex = convertToCol.indexOf("trad");
+            const subIndex = convertToCols.indexOf("sub");
+            const tradIndex = convertToCols.indexOf("trad");
 
             if (row[subIndex] === "-") {
                 // return the traditional character if substituted
