@@ -93,3 +93,18 @@ export function getDatabase(dbName) {
     }
     return dbPromise;
 }
+
+// input checkString (str), convert characters one-by-one based on matchedCols (arr[str]) / convertToCol (str)
+export function outputConvertCharData(checkString, matchCols, convertToCol) {
+	var output = "";
+    for (const char of checkString)
+    {
+        const db = await getDatabase("toyo.db");
+        const whereClause = matchCols.map(col => `${col} LIKE ? ESCAPE '\\'`).join(" OR ");
+        const escapeLike = char.replace(/[\\%_]/g, "\\$&");
+        const params = matchCols.map(() => `%${escapeLike}%`);
+        const result = db.exec(`SELECT ${convertToCol} FROM toyo_chars WHERE ${whereClause}`, params);
+        output += result[0]?.values[0]?.[0] ?? char;
+    }
+	return output;
+}

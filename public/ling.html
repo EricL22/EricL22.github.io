@@ -49,7 +49,7 @@
 	<!-- <h3><a href="dict/index.html">Character Analysis</a></h3> -->
 
 	<script type="module">
-		import { outputConvert, replaceWithKeys } from "/shared.js"
+		import { outputConvertCharData, replaceWithKeys } from "/shared.js"
 		import { ZH_KEYS, ZH_MAP } from "./assets/data/ime-full.js"
 		import { ULA_LETTERS } from "./assets/data/ula.js"
 		
@@ -69,7 +69,7 @@
 			const paragraph2 = document.getElementById("demo2");
 			var checkString = document.getElementById("fname").value;
 			paragraph.innerText = "";
-			paragraph2.innerText = outputConvert(checkString, 1);
+			paragraph2.innerText = outputConvertCharData(checkString, ["trad", "var"], "sub");
 		}
 
 		window.define = function define() {
