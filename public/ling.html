@@ -64,12 +64,12 @@
 			paragraph.innerText = replaceWithKeys(checkString, ULA_LETTERS);
 		}
 
-		window.msg = function msg() {
+		window.msg = async function msg() {
 			const paragraph = document.getElementById("demo");
 			const paragraph2 = document.getElementById("demo2");
 			var checkString = document.getElementById("fname").value;
 			paragraph.innerText = "";
-			paragraph2.innerText = outputConvertCharData(checkString, ["trad", "var"], "sub");
+			paragraph2.innerText = await outputConvertCharData(checkString, ["trad", "var"], "sub");
 		}
 
 		window.define = function define() {
