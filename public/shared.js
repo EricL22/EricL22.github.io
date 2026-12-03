@@ -95,7 +95,7 @@ export function getDatabase(dbName) {
 }
 
 // input checkString (str), convert characters one-by-one based on matchedCols (arr[str]) / convertToCol (str)
-export function outputConvertCharData(checkString, matchCols, convertToCol) {
+export async function outputConvertCharData(checkString, matchCols, convertToCol) {
 	var output = "";
     for (const char of checkString)
     {
