@@ -94,14 +94,14 @@ export function getDatabase(dbName) {
     return dbPromise;
 }
 
-// input checkString (str), convert characters one-by-one based on matchedCols (arr[str]) / convertToCols (arr[str], checked left-to-right)
+// input checkString (str), convert characters one-by-one based on matchedCols (arr[str]) / convertToCols (arr[str])
 export async function outputConvertCharData(checkString, matchCols, convertToCols) {
 	var output = "";
     for (const char of checkString)
     {
         const db = await getDatabase("toyo.db");
         const whereClause = matchCols.map(col => `${col} LIKE ? ESCAPE '\\'`).join(" OR ");
-        const escapeLike = char.replace(/[\\%_]/g, "\\$&");
+        const escapeLike = char.replace(/[\\%_]/g, "\\$&"); // prevent wildcard escape characters from matching
         const params = matchCols.map(() => `%${escapeLike}%`);
         const result = db.exec(`SELECT ${convertToCols.join(", ")} FROM toyo_chars WHERE ${whereClause}`, params);
 
@@ -111,11 +111,14 @@ export async function outputConvertCharData(checkString, matchCols, convertToCol
             const tradIndex = convertToCol.indexOf("trad");
 
             if (row[subIndex] === "-") {
+                // return the traditional character if substituted
                 output += row[tradIndex];
             } else {
+                // checked left-to-right
                 output += row.find(value => value != null) ?? char;
             }
         } else {
+            // return the input if it doesn't match
             output += char;
         }
     }
