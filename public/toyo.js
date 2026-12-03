@@ -1,43 +1,72 @@
-import { loadCharactersFromFile } from "./shared.js"
+import { getDatabase } from "./shared.js"
 
-// return array ["a", "b", ...]
-function getAllSimplified(data) {
-    return data.map(row => row.split(",")[0].trim()).filter(Boolean);
+// Selected columns and extra filter per grid type
+const typeConfig = {
+    simp: { columns: "char",       filter: "" },
+    trad: { columns: "char, trad", filter: "AND trad IS NOT NULL AND TRIM(trad) != ''" },
+    sub:  { columns: "char, sub",  filter: "AND sub IS NOT NULL AND TRIM(sub) != ''" },
+};
+
+/**
+ * Builds the SQL query for a grid type and a set of levels.
+ *
+ * The query selects the columns needed by the given type, restricts rows to
+ * the given levels using one bound `?` placeholder per level, and orders by
+ * rowid so results keep their insertion order. For "trad" and "sub", rows
+ * whose alternate column is NULL or blank are excluded.
+ *
+ * @param {"simp"|"trad"|"sub"} type - Grid type; selects the columns and null filter from `typeConfig`.
+ * @param {number} levelCount - Number of levels to match. Determines how many `?` placeholders the `IN (...)` clause contains.
+ * @returns {string} SQL string, to be executed with an array of `levelCount` level values as bound parameters.
+ */
+function buildQuery(type, levelCount) {
+    const { columns, filter } = typeConfig[type];
+    const placeholders = Array(levelCount).fill("?").join(", ");
+    return `SELECT ${columns} FROM toyo_chars
+            WHERE level IN (${placeholders}) ${filter}
+            ORDER BY rowid`;
 }
 
-// return array [["a", "b"], ["c", "d"], ...] 
-function getTraditional(data) {
-    return data.map(row => row.split(","))
-        .filter(cols => cols[1] && cols[1].trim())
-        .map(cols => [cols[0], cols[1]]);
+/**
+ * Loads the rows for a grid type across one or more levels.
+ *
+ * Runs a single query covering all the given levels, in rowid order. The
+ * database is fetched and opened on first use.
+ *
+ * @param {"simp"|"trad"|"sub"} type - Grid type; determines the columns returned.
+ * @param {number[]} levels - Integer levels to include, as produced by `parseLevels`.
+ * @returns {Promise<Array<Array<string>>>} Rows as arrays: `[char]` for "simp", `[char, trad]` for "trad", `[char, sub]` for "sub".
+ */
+async function loadRows(type, levels) {
+    const db = await getDatabase("toyo.db");
+    const result = db.exec(buildQuery(type, levels.length), levels);
+    return result.length ? result[0].values : [];
 }
 
-// return array [["a", "b"], ["c", "d"], ...]
-function getSubstitute(data) {
-    return data.map(row => row.split(","))
-        .filter(cols => cols[2] && cols[2].trim())
-        .map(cols => [cols[0], cols[2]]);
+// "1,2" -> [1, 2]
+function parseLevels(str) {
+    return (str || "")
+        .split(",")
+        .map(s => parseInt(s.trim(), 10))
+        .filter(Number.isInteger);
 }
 
 async function loadAllCharGrids() {
     const grids = document.querySelectorAll(".char-grid");
 
     for (const grid of grids) {
-        const srcFiles = grid.dataset.src.split(",");
+        const levels = parseLevels(grid.dataset.lvl);
         const type = grid.dataset.type;
 
-        const allDataArrays = await Promise.all(srcFiles.map(file => loadCharactersFromFile(file)));
-        const data = allDataArrays.flat();
-        
         switch (type) {
             case "trad":
-                renderPairsGrid(grid, getTraditional(data));
+                renderPairsGrid(grid, await loadRows("trad", levels));
                 break;
             case "sub":
-                renderPairsGrid(grid, getSubstitute(data));
+                renderPairsGrid(grid, await loadRows("sub", levels));
                 break;
             default:
-                renderSimplifiedGrid(grid, getAllSimplified(data));
+                renderSimplifiedGrid(grid, (await loadRows("simp", levels)).map(r => r[0]));
                 break;
         }
     }
