@@ -1,5 +1,6 @@
 import { TRAD_CHAR_LIST } from "./assets/data/xn-trad.js"
 import { VARIANT_FORMS } from "./assets/data/variants.js"
+import sqlJs from "https://cdn.jsdelivr.net/npm/sql.js@1.17.0/+esm"
 
 // input checkString (str), convert based on conv_key (int)
 export function outputConvert(checkString, conv_key, delimiter = "") {
@@ -58,4 +59,37 @@ export async function loadCharactersFromFile(file) {
     const response = await fetch(file);
     const text = await response.text();
     return text.split("\n").slice(1);
+}
+
+let dbPromise = null;
+
+// input dbName (str), fetch the database file once and open it with sql.js
+export function getDatabase(dbName) {
+    if (!dbPromise) {
+        dbPromise = (async () => {
+            const vercelUrl = "https://vercel-backend-kappa-lovat.vercel.app/api/db";
+
+            const [SQL, response] = await Promise.all([
+                sqlJs({
+                    locateFile: file => `https://cdn.jsdelivr.net/npm/sql.js@1.17.0/dist/${file}`
+                }),
+                fetch(vercelUrl, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ dbName }),
+                })
+            ]);
+
+            if (!response.ok) {
+                throw new Error(`Failed to fetch database: ${response.status}`);
+            }
+
+            const buffer = await response.arrayBuffer();
+            return new SQL.Database(new Uint8Array(buffer));
+        })().catch(err => {
+            dbPromise = null;
+            throw err;
+        });
+    }
+    return dbPromise;
 }
