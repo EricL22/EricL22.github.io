@@ -23,8 +23,8 @@ function Portfolio() {
           <h2>Personal Projects</h2>
 
           <div className="project-block">
-            <h3>Immersive Chinese</h3>
-            <p>Learn Chinese as a Second Language just as a native would!</p>
+            <h3><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=2453195387">Victorian Kings</a></h3>
+            <p>Total Conversion modification for the game Crusader Kings III.</p>
           </div>
 
           <div className="project-block">

@@ -8,6 +8,7 @@ function App() {
       <Routes>
         <Route path="/" element={<Portfolio />} />
         <Route path="/unity" element={<WebGames />} />
+        <Route path="/contact" element={<Contact />} />
       </Routes>
       <Footer />
     </>

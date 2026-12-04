@@ -8,9 +8,9 @@ function Navigation() {
   return (
     <header className="nav">
       <nav className="nav-links">
-        <a href="#">Immersive Chinese</a>
         <NavLink to="/unity">Web Games</NavLink>
         <a href="/ling.html">Linguistics</a>
+        <NavLink to="/contact">Contact</NavLink>
 
         {!isHome && (
           <NavLink to="/" className="home-button">
