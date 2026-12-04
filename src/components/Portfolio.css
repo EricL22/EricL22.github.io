@@ -4,6 +4,8 @@
   --pf-border: #e6e6e6;
   --pf-surface: #fafafa;
   --pf-radius: 16px;
+  --pf-edge-gap: clamp(40px, 6vw, 80px); /* space between content and header/footer */
+  --pf-nav-gap: 56px; /* nav's own bottom spacing: 24px padding + 32px margin */
 
   width: 100%;
   color: var(--pf-text);
@@ -18,7 +20,7 @@
 }
 
 .pf-section {
-  padding: clamp(40px, 6vw, 80px) 0;
+  padding: var(--pf-edge-gap) 0;
 }
 
 .pf h2 {
@@ -83,7 +85,7 @@
 
 /* Hero */
 .pf-hero {
-  padding: clamp(48px, 8vw, 112px) 0 clamp(24px, 4vw, 48px);
+  padding: max(0px, calc(var(--pf-edge-gap) - var(--pf-nav-gap))) 0 clamp(24px, 4vw, 48px);
 }
 
 .pf-eyebrow {
