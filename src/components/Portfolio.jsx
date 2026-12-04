@@ -24,18 +24,18 @@ const personalProjects = [
 const collaborativeProjects = [
   {
     title: 'Climate UAV',
-    // href: 'https://...',
-    text: 'Body text for whatever you’d like to add more to the subheading.',
+    href: 'https://github.com/BKN4uci/Drone-Imaging-Saliency',
+    text: 'A Python-based machine learning saliency-extraction algorithm to identify potential wildfire flashpoints from aerial imagery.',
   },
   {
     title: 'Fitness Tracker Application',
-    // href: 'https://...',
-    text: 'Body text for whatever you’d like to expand on the main point.',
+    href: 'https://github.com/SusLiu03/ics125proj',
+    text: 'A full-stack application for Android mobile phone systems able to generate lifestyle recommendations based on user input and data from a fitness wearable.',
   },
   {
     title: 'King of the Ring',
-    // href: 'https://...',
-    text: 'Body text for whatever you’d like to share more.',
+    href: 'https://coleyoung02.itch.io/king-of-the-ring',
+    text: 'Chess-boxing combination game developed as a quarter-long project for the Video Game Development Club at UC Irvine, Spring 2023.',
   },
 ]
 
