@@ -17,7 +17,7 @@ function Footer() {
           <a href="https://twitter.com" aria-label="Facebook">
             <img src={fbLogo} alt="" />
           </a>
-          <a href="https://twitter.com" aria-label="LinkedIn">
+          <a href="https://www.linkedin.com/in/eric-lok-264a1189" aria-label="LinkedIn">
             <img src={liLogo} alt="" />
           </a>
           <a href="https://twitter.com" aria-label="Youtube">

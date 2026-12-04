@@ -1,5 +1,5 @@
 import { Routes, Route } from 'react-router-dom'
-import { Portfolio, Footer, Navigation, WebGames } from './components'
+import { Portfolio, Footer, Navigation, WebGames, Contact } from './components'
 
 function App() {
   return (
