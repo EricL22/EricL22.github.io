@@ -63,21 +63,18 @@ export async function loadCharactersFromFile(file) {
 
 let dbPromise = null;
 
-// input dbName (str), fetch the database file once and open it with sql.js
+// input dbName (str), fetch the static database file once and open it with sql.js
 export function getDatabase(dbName) {
     if (!dbPromise) {
         dbPromise = (async () => {
-            const vercelUrl = "https://vercel-backend-kappa-lovat.vercel.app/api/db";
+            // resolved relative to this file, like the imports above
+            const dbUrl = new URL(`./assets/data/${dbName}`, import.meta.url);
 
             const [SQL, response] = await Promise.all([
                 sqlJs({
                     locateFile: file => `https://cdn.jsdelivr.net/npm/sql.js@1.17.0/dist/${file}`
                 }),
-                fetch(vercelUrl, {
-                    method: "POST",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({ dbName }),
-                })
+                fetch(dbUrl)
             ]);
 
             if (!response.ok) {
