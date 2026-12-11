@@ -54,8 +54,6 @@ function Contact() {
       <section className="ct-body">
         <div className="ct-container ct-grid">
           <div className="ct-info">
-            <h2>Find me online</h2>
-
             <ul className="ct-methods">
               {links.map((link) => (
                 <li key={link.label} className="ct-method">
