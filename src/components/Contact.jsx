@@ -1,11 +1,31 @@
 import { useState } from 'react'
 import './Contact.css'
 
+const EMAIL = '22lokek@gmail.com'
+
+// To add a contact method, add an entry here.
+const links = [
+  { label: 'Email', text: EMAIL, href: `mailto:${EMAIL}` },
+  {
+    label: 'GitHub',
+    text: 'github.com/EricL22',
+    href: 'https://github.com/EricL22',
+    external: true,
+  },
+  {
+    label: 'LinkedIn',
+    text: 'linkedin.com/in/eric-lok-264a1189',
+    href: 'https://www.linkedin.com/in/eric-lok-264a1189',
+    external: true,
+  },
+]
+
 function Contact() {
   const [form, setForm] = useState({ name: '', email: '', message: '' })
 
   const handleChange = (e) => {
-    setForm({ ...form, [e.target.name]: e.target.value })
+    const { name, value } = e.target
+    setForm((prev) => ({ ...prev, [name]: value }))
   }
 
   // No backend: opens the visitor's email client with the message prefilled
@@ -13,84 +33,96 @@ function Contact() {
     e.preventDefault()
     const subject = encodeURIComponent(`Message from ${form.name}`)
     const body = encodeURIComponent(`${form.message}\n\nReply to: ${form.email}`)
-    window.location.href = `mailto:your.email@example.com?subject=${subject}&body=${body}`
+    window.location.href = `mailto:${EMAIL}?subject=${subject}&body=${body}`
   }
 
   return (
-    <main className="contact">
-      {/* Hero Section */}
-      <section className="contact-hero">
-        <div className="contact-hero-text">
+    <main className="ct">
+      {/* Hero */}
+      <section className="ct-hero">
+        <div className="ct-container">
+          <p className="ct-eyebrow">Get in Touch</p>
           <h1>Contact</h1>
-          <p>
+          <p className="ct-lead">
             Have a question, an idea for a project, or just want to say hi?
-            Reach out using the form or any of the links below.
+            Reach out using the form or any of the links.
           </p>
         </div>
       </section>
 
-      {/* Info + Form */}
-      <section className="contact-body">
-        <div className="contact-info">
-          <h2>Get in Touch</h2>
+      {/* Links + Form */}
+      <section className="ct-body">
+        <div className="ct-container ct-grid">
+          <div className="ct-info">
+            <h2>Find me online</h2>
 
-          <div className="contact-block">
-            <h3>Email</h3>
-            <p>
-              <a href="mailto:22lokek@gmail.com">22lokek@gmail.com</a>
-            </p>
+            <ul className="ct-methods">
+              {links.map((link) => (
+                <li key={link.label} className="ct-method">
+                  <h3>{link.label}</h3>
+                  <a
+                    href={link.href}
+                    {...(link.external && {
+                      target: '_blank',
+                      rel: 'noopener noreferrer',
+                    })}
+                  >
+                    {link.text}
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
 
-          <div className="contact-block">
-            <h3>GitHub</h3>
-            <p>
-              <a href="https://github.com/EricL22">github.com/EricL22</a>
-            </p>
-          </div>
+          <form className="ct-form" onSubmit={handleSubmit}>
+            <h2>Send a message</h2>
 
-          <div className="contact-block">
-            <h3>LinkedIn</h3>
-            <p>
-              <a href="https://www.linkedin.com/in/eric-lok-264a1189">
-                linkedin.com/in/eric-lok-264a1189
-              </a>
+            <div className="ct-field">
+              <label htmlFor="ct-name">Name</label>
+              <input
+                id="ct-name"
+                name="name"
+                type="text"
+                autoComplete="name"
+                value={form.name}
+                onChange={handleChange}
+                required
+              />
+            </div>
+
+            <div className="ct-field">
+              <label htmlFor="ct-email">Email</label>
+              <input
+                id="ct-email"
+                name="email"
+                type="email"
+                autoComplete="email"
+                value={form.email}
+                onChange={handleChange}
+                required
+              />
+            </div>
+
+            <div className="ct-field">
+              <label htmlFor="ct-message">Message</label>
+              <textarea
+                id="ct-message"
+                name="message"
+                rows="6"
+                value={form.message}
+                onChange={handleChange}
+                required
+              />
+            </div>
+
+            <button type="submit" className="ct-submit">
+              Send Message
+            </button>
+            <p className="ct-note">
+              This opens your email app with the message ready to send.
             </p>
-          </div>
+          </form>
         </div>
-
-        <form className="contact-form" onSubmit={handleSubmit}>
-          <label htmlFor="contact-name">Name</label>
-          <input
-            id="contact-name"
-            name="name"
-            type="text"
-            value={form.name}
-            onChange={handleChange}
-            required
-          />
-
-          <label htmlFor="contact-email">Email</label>
-          <input
-            id="contact-email"
-            name="email"
-            type="email"
-            value={form.email}
-            onChange={handleChange}
-            required
-          />
-
-          <label htmlFor="contact-message">Message</label>
-          <textarea
-            id="contact-message"
-            name="message"
-            rows="6"
-            value={form.message}
-            onChange={handleChange}
-            required
-          />
-
-          <button type="submit">Send Message</button>
-        </form>
       </section>
     </main>
   )
